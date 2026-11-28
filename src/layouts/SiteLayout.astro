@@ -1,0 +1,156 @@
+---
+import "../styles/global.css";
+import ThemeSelect from "../components/ThemeSelect.astro";
+import { type Language, type Page, pages, pageUrl } from "../site";
+
+interface Props {
+  language: Language;
+  page: Page;
+  subpage?: { title: string; slug?: string };
+}
+
+const { language, page, subpage } = Astro.props;
+const alternateLanguage = language === "pl" ? "en" : "pl";
+const alternateUrl = pageUrl(page, alternateLanguage, subpage?.slug);
+const alternateLabel = alternateLanguage === "pl" ? "Polski" : "English";
+const navLabels = {
+  pl: {
+    main: "Nawigacja główna",
+    home: "Start",
+    language: "Język",
+    skip: "Przejdź do treści",
+  },
+  en: {
+    main: "Main navigation",
+    home: "Home",
+    language: "Language",
+    skip: "Skip to content",
+  },
+}[language];
+const navigation = ["portfolio", "projects", "blog"] as const;
+---
+
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>{subpage?.title ?? pages[page][language].title}</title>
+    {(!subpage || subpage.slug) && (
+      <link rel="alternate" hreflang={alternateLanguage} href={alternateUrl} />
+    )}
+    <script is:inline>
+    try {
+      const theme = localStorage.getItem("portfolio-theme");
+      if (theme === "light" || theme === "dark") {
+        document.documentElement.dataset.theme = theme;
+      }
+    } catch {
+      // The system preference applies when storage is unavailable.
+    }
+    </script>
+  </head>
+  <body
+    class:list={[
+      "grid min-h-screen grid-rows-[auto_1fr]",
+      page === "projects" && "projects-background",
+      page === "blog" && !subpage && "blog-background",
+    ]}
+  >
+    <a
+      class="absolute top-0 left-0 z-10 -translate-y-full bg-[Canvas] p-3 focus:translate-y-0"
+      href="#main"
+      >{navLabels.skip}</a
+    >
+    <header
+      class="grid items-center gap-y-3 px-[clamp(1rem,4vw,3rem)] py-4 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+    >
+      <nav class="sm:col-start-2" aria-label={navLabels.main}>
+        <ul
+          class="flex list-none flex-wrap items-center justify-center gap-1 lowercase"
+        >
+          {navigation.map((item) => (
+            <li>
+              <a
+                class="inline-flex min-h-9 items-center rounded-md px-3 font-[650] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 aria-[current]:font-extrabold aria-[current]:text-nav-current"
+                href={pageUrl(item, language)}
+                aria-current={
+                  item === page ? (subpage ? "location" : "page") : undefined
+                }
+              >
+                {item === "portfolio"
+                  ? navLabels.home
+                  : pages[item][language].title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div
+        class="flex flex-wrap items-center justify-end gap-x-5 gap-y-3 justify-self-end sm:col-start-3"
+      >
+        <nav aria-label={navLabels.language}>
+          <a
+            class="grid size-9 place-items-center rounded-md border border-transparent hover:border-[GrayText]"
+            href={alternateUrl}
+            lang={alternateLanguage}
+            hreflang={alternateLanguage}
+            title={alternateLabel}
+          >
+            {alternateLanguage === "pl" ? (
+              <svg
+                viewBox="0 0 60 36"
+                width="24"
+                height="15"
+                aria-hidden="true"
+              >
+                <path fill="#fff" d="M0 0h60v18H0z"></path>
+                <path fill="#dc143c" d="M0 18h60v18H0z"></path>
+              </svg>
+            ) : (
+              <svg
+                viewBox="0 0 60 36"
+                width="24"
+                height="15"
+                aria-hidden="true"
+                class="overflow-hidden"
+              >
+                <path fill="#012169" d="M0 0h60v36H0z"></path>
+                <path
+                  stroke="#fff"
+                  stroke-width="7"
+                  d="M0 0l60 36M60 0L0 36"
+                ></path>
+                <path
+                  stroke="#c8102e"
+                  stroke-width="2.5"
+                  d="M-2 0l32 19m0-2 32 19M62 0 30 19m0-2L-2 36"
+                ></path>
+                <path
+                  stroke="#fff"
+                  stroke-width="12"
+                  d="M30 0v36M0 18h60"
+                ></path>
+                <path
+                  stroke="#c8102e"
+                  stroke-width="7"
+                  d="M30 0v36M0 18h60"
+                ></path>
+              </svg>
+            )}
+            <span class="sr-only">{alternateLabel}</span>
+          </a>
+        </nav>
+        <ThemeSelect language={language} />
+      </div>
+    </header>
+    <main
+      id="main"
+      tabindex="-1"
+      class:list={[page === "portfolio" && "grid items-center"]}
+    >
+      <slot />
+    </main>
+  </body>
+</html>

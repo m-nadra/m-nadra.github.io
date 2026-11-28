@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { Language } from "../site";
+
+interface Props {
+  language: Language;
+  post: CollectionEntry<"blog">;
+  showCategories?: boolean;
+}
+
+const { language, post, showCategories = true } = Astro.props;
+const { createdAt, categories } = post.data;
+const date = new Intl.DateTimeFormat(language, {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(createdAt));
+---
+
+<div class="flex flex-wrap items-baseline gap-x-3 gap-y-2 text-sm text-muted">
+  <time datetime={createdAt}>{date}</time>
+  {showCategories && (
+    <ul
+      class="flex flex-wrap gap-2"
+      aria-label={language === "pl" ? "Kategorie" : "Categories"}
+    >
+      {categories.map((category) => (
+        <li class="rounded-md border border-line px-2 py-0.5">{category}</li>
+      ))}
+    </ul>
+  )}
+</div>

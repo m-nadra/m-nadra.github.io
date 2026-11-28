@@ -1,0 +1,40 @@
+---
+import { blogSlug, getBlogPosts } from "../blog";
+import { type Language, pages, pageUrl } from "../site";
+import BlogDetails from "./BlogDetails.astro";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const posts = (await getBlogPosts(language)).sort((a, b) =>
+  b.data.createdAt.localeCompare(a.data.createdAt),
+);
+---
+
+<div class="mx-auto w-content max-w-2xl pt-[clamp(2.5rem,7vh,5rem)] pb-16">
+  <h1
+    class="w-fit border-b-2 border-line pb-3 text-[clamp(2.5rem,6vw,4.5rem)] leading-tight font-[750] tracking-tight"
+  >
+    {pages.blog[language].title}
+  </h1>
+  <div class="mt-8 grid gap-5">
+    {posts.map((post) => (
+      <article class="rounded-2xl border border-line bg-panel p-5 sm:p-6">
+        <h2 class="text-xl font-bold">
+          <a
+            class="text-accent underline decoration-line underline-offset-4 hover:decoration-current"
+            href={pageUrl("blog", language, blogSlug(post))}
+          >
+            {post.data.title}
+          </a>
+        </h2>
+        <p class="mt-3 leading-relaxed text-muted">{post.data.summary}</p>
+        <div class="mt-4">
+          <BlogDetails language={language} post={post} showCategories={false} />
+        </div>
+      </article>
+    ))}
+  </div>
+</div>

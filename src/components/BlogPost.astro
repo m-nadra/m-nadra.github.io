@@ -1,0 +1,50 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { type Language, pageUrl } from "../site";
+import BlogDetails from "./BlogDetails.astro";
+
+interface Props {
+  language: Language;
+  post: CollectionEntry<"blog">;
+  alternateSlug?: string;
+}
+
+const { language, post, alternateSlug } = Astro.props;
+const { Content } = await render(post);
+const { title, summary } = post.data;
+const back = language === "pl" ? "Wróć do bloga" : "Back to the blog";
+---
+
+<SiteLayout
+  language={language}
+  page="blog"
+  subpage={{ title, slug: alternateSlug }}
+>
+  <div class="mx-auto w-content py-[clamp(2.5rem,7vh,5rem)]">
+    <article class="mx-auto max-w-[80ch]">
+      <a
+        class="text-accent underline underline-offset-4"
+        href={pageUrl("blog", language)}
+      >
+        <span aria-hidden="true">←</span> {back}
+      </a>
+      <h1
+        class="mt-6 text-balance text-[clamp(2rem,5vw,3.5rem)] leading-tight font-[750] tracking-tight"
+      >
+        {title}
+      </h1>
+      <div class="mt-4"><BlogDetails language={language} post={post} /></div>
+      <p
+        class="mt-4 border-b border-line pb-5 text-lg leading-relaxed text-muted"
+      >
+        {summary}
+      </p>
+      <div
+        class="mt-6 space-y-5 leading-relaxed [&_a]:text-accent [&_a]:underline [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:text-xl [&_h3]:font-bold [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6 [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:p-4"
+      >
+        <Content />
+      </div>
+    </article>
+  </div>
+</SiteLayout>

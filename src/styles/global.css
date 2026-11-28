@@ -1,0 +1,62 @@
+@import "tailwindcss" source("..");
+
+@theme {
+  --color-accent: light-dark(#2b4664, #b9d6f3);
+  --color-on-accent: light-dark(white, #142030);
+  --color-muted: light-dark(#445260, #b3bfcb);
+  --color-line: light-dark(#cbd6e0, #3f4f60);
+  --color-panel: light-dark(#f2f6fa, #1b252f);
+  --color-page: light-dark(Canvas, #222b35);
+  --color-glow: light-dark(#cfe0f8, #20344f);
+  --color-nav-current: light-dark(#174c92, #9acbff);
+  --color-selected: light-dark(#e8edf2, #28333e);
+  --container-content: min(72rem, calc(100% - 2 * clamp(1rem, 5vw, 4rem)));
+}
+
+@layer base {
+  :root {
+    --gradient-space: ;
+    color-scheme: light dark;
+    background: Canvas;
+    background-color: var(--color-page);
+    background-image: radial-gradient(
+      ellipse at top left var(--gradient-space),
+      light-dark(#e8f0fc, #1a2b43),
+      var(--color-page, Canvas) 60%
+    );
+    background-repeat: no-repeat;
+    color: CanvasText;
+  }
+
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root {
+      --gradient-space: in oklab;
+    }
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+@utility projects-background {
+  background:
+    url("../assets/project-laptop.svg") right clamp(1rem, 8vw, 9rem) top 5rem /
+    clamp(4.75rem, 11vw, 10rem) auto no-repeat,
+    url("../assets/project-notebook.svg") left clamp(1rem, 10vw, 12rem) bottom
+    clamp(0.25rem, 5vh - 1rem, 3rem) / clamp(3.5rem, 9vw, 8rem) auto no-repeat,
+    url("../assets/project-tablet.svg") right clamp(1rem, 19vw, 21rem) bottom
+    clamp(0.25rem, 9vh - 2rem, 5rem) / clamp(3.75rem, 10vw, 9rem) auto no-repeat;
+}
+
+@utility blog-background {
+  background:
+    url("../assets/blog-pen.svg") right clamp(1rem, 10vw, 12rem) top
+    clamp(4.5rem, 13vh, 9rem) / clamp(4.5rem, 11vw, 9rem) auto no-repeat,
+    url("../assets/blog-manuscript.svg") left clamp(1rem, 12vw, 14rem) bottom
+    clamp(0.25rem, 9vh - 2rem, 5rem) / clamp(3.75rem, 10vw, 8rem) auto no-repeat;
+}

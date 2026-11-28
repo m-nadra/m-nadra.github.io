@@ -1,0 +1,17 @@
+<svg
+  aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 132 116"
+  fill="none"
+  stroke="#7396bb"
+  stroke-opacity=".44"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m36 26-13 3-6 72 66 8 5-12m11-79 9 2-2 83-73-5 1-10" />
+  <g transform="rotate(-9 66 56)">
+    <path d="M34 14h49l16 17-1 63-64-1zM83 14l-1 17h17" />
+    <path d="M46 34h24M46 48l39-1M46 58h36M46 69l39-1M46 79h22" />
+  </g>
+</svg>

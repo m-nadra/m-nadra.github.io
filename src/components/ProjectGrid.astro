@@ -1,0 +1,64 @@
+---
+import { projects } from "../projects";
+import { type Language, pages } from "../site";
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const labels = {
+  pl: {
+    technologies: "Technologie",
+    website: "Strona projektu",
+  },
+  en: {
+    technologies: "Technologies",
+    website: "Project website",
+  },
+}[language];
+---
+
+<div class="mx-auto w-content pt-[clamp(2.5rem,7vh,5rem)] pb-16">
+  <h1
+    class="w-fit border-b-2 border-line pb-3 text-[clamp(2.5rem,6vw,4.5rem)] leading-tight font-[750] tracking-tight"
+  >
+    {pages.projects[language].title}
+  </h1>
+  <div
+    class="mt-8 grid grid-cols-[repeat(auto-fill,minmax(min(100%,19rem),1fr))] gap-5"
+  >
+    {projects.map((project) => (
+      <article class="flex flex-col gap-4 rounded-2xl border border-line bg-panel p-5 sm:p-6">
+        <h2 class="text-xl font-bold">{project.title}</h2>
+        <p class="leading-relaxed text-muted">
+          {project.description[language]}
+        </p>
+        <ul class="flex flex-wrap gap-2" aria-label={labels.technologies}>
+          {project.technologies.map((technology) => (
+            <li class="rounded-md border border-line px-2 py-1 font-mono text-xs">
+              {technology}
+            </li>
+          ))}
+        </ul>
+        <footer class="mt-auto flex flex-wrap gap-2 pt-2">
+          <a
+            class="inline-flex min-h-11 items-center rounded-lg border border-accent bg-accent px-3 text-sm font-semibold text-on-accent hover:underline"
+            href={project.githubUrl}
+          >
+            GitHub<span class="sr-only"> — {project.title}</span>
+          </a>
+          {project.websiteUrl && (
+            <a
+              class="inline-flex min-h-11 items-center rounded-lg border border-line px-3 text-sm font-semibold text-accent hover:underline"
+              href={project.websiteUrl}
+            >
+              {labels.website}
+              <span class="sr-only"> — {project.title}</span>
+            </a>
+          )}
+        </footer>
+      </article>
+    ))}
+  </div>
+</div>

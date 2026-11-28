@@ -1,0 +1,21 @@
+<svg
+  aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 128 112"
+  fill="none"
+  stroke="#7396bb"
+  stroke-opacity=".44"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <g transform="rotate(-12 64 56)">
+    <path
+      d="M25 17q2-5 7-5l55 1q6 0 6 6l-1 76q0 6-6 6l-57-1q-5 0-5-5zM35 13l-1 86"
+    />
+    <path
+      d="M18 26h12m-12 15h12m-12 15h12m-12 15h12m-12 15h12M47 34l30 1M47 47l24 1M47 60l29 1M47 73l17 1"
+    />
+    <path d="m102 74 2-49 7-1-1 50-5 9zM104 30l7-.5m-9 44h8" />
+  </g>
+</svg>

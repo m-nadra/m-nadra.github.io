@@ -1,0 +1,19 @@
+<svg
+  aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 144 106"
+  fill="none"
+  stroke="#7396bb"
+  stroke-opacity=".44"
+  stroke-width="2.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <g transform="rotate(11 72 53)">
+    <path
+      d="M20 29q0-6 6-6l92 1q6 0 6 6l-1 55q0 6-6 6l-92-1q-6 0-6-6zM30 33l65 1-1 45-65-1z"
+    />
+    <path d="M105 43h8m-8 9h8m-8 9h8m-8 9h8M43 65q8-19 12-5t16-8" />
+    <path d="m70 51 4-8 35-31 5 5-35 31zM105 16l5 5" />
+  </g>
+</svg>

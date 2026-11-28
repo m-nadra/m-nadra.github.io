@@ -1,9 +1,8 @@
-<!doctype html>
-<html lang="pl">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog</title>
-  </head>
-  <body></body>
-</html>
+---
+import BlogIndex from "../../components/BlogIndex.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+---
+
+<SiteLayout language="pl" page="blog">
+  <BlogIndex language="pl" />
+</SiteLayout>

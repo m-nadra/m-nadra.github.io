@@ -1,0 +1,14 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { getBlogPaths } from "../../blog";
+import BlogPost from "../../components/BlogPost.astro";
+
+export function getStaticPaths() {
+  return getBlogPaths("pl");
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post, alternateSlug } = Astro.props;
+---
+
+<BlogPost language="pl" post={post} alternateSlug={alternateSlug} />

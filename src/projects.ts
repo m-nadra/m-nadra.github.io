@@ -1,0 +1,47 @@
+import type { Language } from "./site";
+
+interface Project {
+  title: string;
+  description: Record<Language, string>;
+  technologies: readonly string[];
+  githubUrl: string;
+  websiteUrl?: string;
+}
+
+export const projects: readonly Project[] = [
+  {
+    title: "Lista-zadań-MERN",
+    description: {
+      pl: "Aplikacja CRUD do zarządzania zadaniami z logowaniem",
+      en: "CRUD application with authentication",
+    },
+    technologies: [
+      "JavaScript",
+      "React",
+      "Express.js",
+      "Redis",
+      "MongoDB",
+      "Docker",
+    ],
+    githubUrl: "https://github.com/m-nadra/Lista-zadan-MERN",
+  },
+  {
+    title: "httpserver",
+    description: {
+      pl: "Serwer HTTP zbudowany od zera w Rust",
+      en: "HTTP server build in Rust from scratch",
+    },
+    technologies: ["Rust"],
+    githubUrl: "https://github.com/m-nadra/httpserver",
+  },
+  {
+    title: "Notatki_ML",
+    description: {
+      pl: "Notatki z uczenia maszynowego",
+      en: "Machine learning notes in polish",
+    },
+    technologies: ["Python", "Keras", "Scikit-learn"],
+    githubUrl: "https://github.com/m-nadra/Notatki_ML",
+    websiteUrl: "https://m-nadra.github.io/Notatki_ML/"
+  },
+];
