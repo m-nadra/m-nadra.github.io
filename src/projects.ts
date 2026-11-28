@@ -42,6 +42,6 @@ export const projects: readonly Project[] = [
     },
     technologies: ["Python", "Keras", "Scikit-learn"],
     githubUrl: "https://github.com/m-nadra/Notatki_ML",
-    websiteUrl: "https://m-nadra.github.io/Notatki_ML/"
+    websiteUrl: "https://m-nadra.github.io/Notatki_ML/",
   },
 ];
