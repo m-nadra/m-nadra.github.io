@@ -35,6 +35,15 @@ export const projects: readonly Project[] = [
     githubUrl: "https://github.com/m-nadra/httpserver",
   },
   {
+    title: "tcp-server",
+    description: {
+      pl: "Wielowątkowy serwer TCP w języku C do rozsyłania wiadomości.",
+      en: "Multithreaded TCP server for broadcasting messages in C.",
+    },
+    technologies: ["C"],
+    githubUrl: "https://github.com/m-nadra/tcp-server",
+  },
+  {
     title: "Notatki_ML",
     description: {
       pl: "Notatki z uczenia maszynowego",
