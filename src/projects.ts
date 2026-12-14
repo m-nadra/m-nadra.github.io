@@ -10,6 +10,16 @@ interface Project {
 
 export const projects: readonly Project[] = [
   {
+    title: "GeoMistrz",
+    description: {
+      pl: "Interaktywny atlas i quizy geograficzne. Odkrywaj kraje, stolice, oceany i morza oraz regiony Polski, a potem sprawdź, ile nazw pamiętasz.",
+      en: "An interactive atlas and geography quizzes. Explore countries, capitals, oceans and seas, and regions of Poland, then see how many names you remember.",
+    },
+    technologies: ["JavaScript"],
+    githubUrl: "https://github.com/m-nadra/geomistrz",
+    websiteUrl: "https://m-nadra.github.io/geomistrz/",
+  },
+  {
     title: "Lista-zadań-MERN",
     description: {
       pl: "Aplikacja CRUD do zarządzania zadaniami z logowaniem",
